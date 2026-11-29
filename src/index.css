@@ -200,22 +200,6 @@ button:not(:disabled):active {
   }
 }
 
-.bakery-category-card {
-  animation: fade-in 420ms ease-out both;
-}
-
-.bakery-category-card:nth-child(2) {
-  animation-delay: 55ms;
-}
-
-.bakery-category-card:nth-child(3) {
-  animation-delay: 110ms;
-}
-
-.bakery-category-card:nth-child(4) {
-  animation-delay: 165ms;
-}
-
 .footer-cta {
   background:
     radial-gradient(ellipse at 92% 10%, rgba(247, 206, 39, 0.1), transparent 34%),

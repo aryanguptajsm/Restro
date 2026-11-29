@@ -60,29 +60,6 @@ export default function HomePage({ searchQuery = '' }) {
         </div>
       </section>
 
-      <nav className="mx-auto max-w-7xl px-4 pb-2 pt-3 sm:px-6 lg:px-8" aria-label="Browse bakery categories">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {[
-            { label: 'Celebration cakes', category: 'cakes', emoji: '🎂', detail: 'Make it memorable' },
-            { label: 'Fresh pastries', category: 'pastries', emoji: '🥐', detail: 'Flaky little joys' },
-            { label: 'Cookies & treats', category: 'cookies', emoji: '🍪', detail: 'A bite of happy' },
-            { label: 'Savoury bites', category: 'snacks', emoji: '🥨', detail: 'Snack-time favourites' },
-          ].map(({ label, category, emoji, detail }) => (
-            <Link
-              key={category}
-              to={`/menu?category=${category}`}
-              className="bakery-category-card group flex min-h-[76px] items-center gap-3 rounded-2xl border border-[#eee5d7] bg-white/80 px-3 py-3 transition duration-200 hover:-translate-y-0.5 hover:border-[#e6cc92] hover:bg-[#fffaf0] hover:shadow-md sm:px-4"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff4d8] text-2xl transition-transform duration-300 group-hover:rotate-[-7deg] group-hover:scale-110" aria-hidden="true">{emoji}</span>
-              <span className="min-w-0">
-                <span className="block truncate text-xs font-bold text-dark sm:text-sm">{label}</span>
-                <span className="mt-0.5 block truncate text-[10px] text-muted sm:text-xs">{detail}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </nav>
-
       <section className="mx-auto max-w-7xl px-4 pb-3 pt-5 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
