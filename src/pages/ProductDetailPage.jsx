@@ -75,7 +75,11 @@ export default function ProductDetailPage() {
 
   const handleAddToCart = () => {
     if (!product.available) return;
-    addItem(product, quantity);
+    addItem({
+      ...product,
+      specialInstructions: preOrderNote.trim(),
+      preferredDeliveryDate: deliveryDate,
+    }, quantity);
     setQuantity(1);
   };
 
@@ -87,6 +91,7 @@ export default function ProductDetailPage() {
   const categoryLabel =
     product.category.charAt(0).toUpperCase() +
     product.category.slice(1).replace('-', ' ');
+  const isCake = product.category === 'cakes';
 
   // Minimum date for pre-order (tomorrow)
   const minDate = new Date();
@@ -118,16 +123,19 @@ export default function ProductDetailPage() {
             src={imgError ? FALLBACK_IMAGE : product.image}
             alt={product.name}
             onError={() => setImgError(true)}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
-          {!product.available && (
+          {!product.available && !isCake && (
             <div className="absolute inset-0 bg-dark/40 flex items-center justify-center">
               <span className="bg-white/90 text-dark font-semibold px-4 py-2 rounded-full">
                 Currently Unavailable
               </span>
             </div>
           )}
-          {discountPercent && (
+          {discountPercent && !isCake && (
             <span className="absolute top-3 left-3 bg-terracotta text-white text-sm font-bold px-3 py-1 rounded-full">
               {discountPercent}% OFF
             </span>

@@ -28,7 +28,12 @@ const cartReducer = (state, action) => {
       if (existing) {
         newState = state.map((item) =>
           item.id === action.payload.id
-            ? { ...item, quantity: item.quantity + (action.payload.quantity || 1) }
+            ? {
+                ...item,
+                quantity: item.quantity + (action.payload.quantity || 1),
+                specialInstructions: action.payload.specialInstructions || item.specialInstructions || '',
+                preferredDeliveryDate: action.payload.preferredDeliveryDate || item.preferredDeliveryDate || '',
+              }
             : item
         );
       } else {
@@ -43,6 +48,8 @@ const cartReducer = (state, action) => {
             quantity: action.payload.quantity || 1,
             available: action.payload.available,
             isPreOrder: action.payload.isPreOrder || false,
+            specialInstructions: action.payload.specialInstructions || '',
+            preferredDeliveryDate: action.payload.preferredDeliveryDate || '',
           },
         ];
       }

@@ -79,7 +79,7 @@ const CAKE_PRODUCTS = CAKE_ASSETS.map((cake) => ({
   category: 'cakes',
   price: cake.price,
   description: `${cake.name} - a freshly prepared celebration cake.`,
-  image: `/${cake.folder ? `${cake.folder}/` : ''}${cake.file}`,
+  image: `/${cake.folder ? `${cake.folder}/` : ''}${cake.file.replace(/\.(?:png|jpe?g)$/i, '.webp')}`,
   available: true,
   isVeg: true,
   isBestseller: false,

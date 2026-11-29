@@ -186,9 +186,17 @@ export default function AdminPage() {
                   </div>
                   <div className="space-y-1 text-sm">
                     {order.items.map((item, i) => (
-                      <div key={i} className="flex justify-between text-muted">
-                        <span>{item.name} × {item.quantity}</span>
-                        <span>₹{item.price * item.quantity}</span>
+                      <div key={i}>
+                        <div className="flex justify-between text-muted">
+                          <span>{item.name} × {item.quantity}</span>
+                          <span>₹{item.price * item.quantity}</span>
+                        </div>
+                        {item.specialInstructions && (
+                          <p className="text-xs text-muted">Cake message: {item.specialInstructions}</p>
+                        )}
+                        {item.preferredDeliveryDate && (
+                          <p className="text-xs text-muted">Preferred date: {item.preferredDeliveryDate}</p>
+                        )}
                       </div>
                     ))}
                   </div>

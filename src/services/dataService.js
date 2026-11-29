@@ -113,9 +113,11 @@ export const whatsappService = {
       `*Order Request — ${config.businessName}*`,
       '',
       '*Items*',
-      ...items.map((item) =>
-        `- ${item.name} × ${item.quantity} — ₹${item.price * item.quantity}`
-      ),
+      ...items.flatMap((item) => [
+        `- ${item.name} × ${item.quantity} — ₹${item.price * item.quantity}`,
+        item.specialInstructions ? `  Cake instructions: ${item.specialInstructions}` : '',
+        item.preferredDeliveryDate ? `  Preferred cake delivery date: ${item.preferredDeliveryDate}` : '',
+      ]),
       '',
       `Subtotal: ₹${subtotal}`,
       `Delivery: ${deliveryFee > 0 ? `₹${deliveryFee}` : 'Free'}`,

@@ -1,24 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Truck, Sprout, Smartphone, ChevronRight } from 'lucide-react';
 import { productService } from '../services/dataService';
-import { CATEGORIES } from '../data/products';
 import config from '../data/config';
 import ProductCard from '../components/ProductCard';
 
 export default function HomePage({ searchQuery = '' }) {
   const [bestsellers, setBestsellers] = useState([]);
   const [allProducts, setAllProducts] = useState([]);
-  const navigate = useNavigate();
-
   useEffect(() => {
     productService.getBestsellers().then(setBestsellers);
     productService.getAll().then(setAllProducts);
   }, []);
-
-  const handleCategoryClick = (categoryId) => {
-    navigate(`/menu?category=${categoryId}`);
-  };
 
   const query = searchQuery.trim().toLowerCase();
   const matchesQuery = (product) =>
@@ -84,35 +77,13 @@ export default function HomePage({ searchQuery = '' }) {
         </div>
         {visibleCakes.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {visibleCakes.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {visibleCakes.map((product, index) => (
+              <ProductCard key={product.id} product={product} priority={index === 0} />
             ))}
           </div>
         ) : (
           <p className="rounded-2xl bg-white p-5 text-center text-sm text-muted">No cakes match “{searchQuery}”.</p>
         )}
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-bold tracking-tight text-dark sm:text-xl">A treat for every mood</h2>
-            <p className="mt-0.5 text-xs text-muted">Choose a celebration cake for your occasion</p>
-          </div>
-          <Link to="/menu" className="text-xs font-medium text-muted transition hover:text-dark">See all</Link>
-        </div>
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => handleCategoryClick(cat.id)}
-              className="flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-transparent bg-white px-3.5 py-2 text-xs font-medium text-dark shadow-sm transition hover:border-terracotta/50 active:scale-[0.97] sm:text-sm"
-            >
-              <span className="text-lg">{cat.emoji}</span>
-              {cat.label}
-            </button>
-          ))}
-        </div>
       </section>
 
       {visibleTreats.length > 0 && (

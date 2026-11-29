@@ -213,6 +213,8 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
           name: item.name,
           price: item.price,
           quantity: item.quantity,
+          specialInstructions: item.specialInstructions || '',
+          preferredDeliveryDate: item.preferredDeliveryDate || '',
         })),
         subtotal,
         deliveryFee,
@@ -333,8 +335,7 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
                 value={form.address}
                 error={errors.address}
                 onChange={handleChange('address')}
-                placeholder="Le Uncholia Shiv Mandir Gali"
-                suggestions={['Le Uncholia Shiv Mandir Gali']}
+                placeholder="House no., street, or nearby landmark"
                 required
               />
             </div>
@@ -412,13 +413,25 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
                 <h2 className="font-semibold text-dark mb-3">Order Summary</h2>
                 <div className="space-y-2 max-h-48 overflow-y-auto mb-3">
                   {items.map((item) => (
-                    <div key={item.id} className="flex justify-between text-sm">
-                      <span className="text-muted truncate pr-2">
-                        {item.name} × {item.quantity}
-                      </span>
-                      <span className="text-dark font-medium shrink-0">
-                        ₹{item.price * item.quantity}
-                      </span>
+                    <div key={item.id} className="text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-muted truncate pr-2">
+                          {item.name} × {item.quantity}
+                        </span>
+                        <span className="text-dark font-medium shrink-0">
+                          ₹{item.price * item.quantity}
+                        </span>
+                      </div>
+                      {item.specialInstructions && (
+                        <p className="mt-1 text-xs text-muted">
+                          Cake message: {item.specialInstructions}
+                        </p>
+                      )}
+                      {item.preferredDeliveryDate && (
+                        <p className="mt-1 text-xs text-muted">
+                          Preferred date: {item.preferredDeliveryDate}
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>

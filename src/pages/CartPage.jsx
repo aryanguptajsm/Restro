@@ -89,6 +89,16 @@ export default function CartPage() {
                 {item.name}
               </Link>
               <p className="text-xs text-muted mt-0.5">₹{item.price} each</p>
+              {item.specialInstructions && (
+                <p className="mt-1 text-xs text-muted">
+                  Cake message: {item.specialInstructions}
+                </p>
+              )}
+              {item.preferredDeliveryDate && (
+                <p className="mt-1 text-xs text-muted">
+                  Preferred date: {item.preferredDeliveryDate}
+                </p>
+              )}
               <div className="flex items-center justify-between mt-2">
                 <div className="flex items-center border border-peach/30 rounded-full overflow-hidden">
                   <button
