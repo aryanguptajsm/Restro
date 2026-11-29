@@ -19,7 +19,6 @@ export default function HomePage({ searchQuery = '' }) {
   const visibleProducts = query ? allProducts.filter(matchesQuery) : allProducts;
   const visibleBestsellers = query ? bestsellers.filter(matchesQuery) : bestsellers;
   const visibleCakes = visibleProducts.filter((product) => product.category === 'cakes');
-  const visibleTreats = visibleProducts.filter((product) => product.category !== 'cakes');
   const fourHundredRupeeCakeCount = visibleCakes.filter((product) => product.price === 400).length;
 
   return (
@@ -83,25 +82,6 @@ export default function HomePage({ searchQuery = '' }) {
           <p className="rounded-2xl bg-white p-5 text-center text-sm text-muted">No cakes match “{searchQuery}”.</p>
         )}
       </section>
-
-      {visibleTreats.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold tracking-tight text-dark sm:text-xl">More bakery favourites</h2>
-              <p className="mt-0.5 text-xs text-muted sm:text-sm">Fresh pastries, snacks and little bites</p>
-            </div>
-            <Link to="/menu" className="flex items-center gap-1 text-xs font-medium text-muted transition hover:text-dark">
-              View menu <ChevronRight size={14} />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {visibleTreats.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-      )}
 
       {visibleBestsellers.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
