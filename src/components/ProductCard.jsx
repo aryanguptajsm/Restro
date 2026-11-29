@@ -40,7 +40,7 @@ export default function ProductCard({ product, compact = false, priority = false
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#e9e2d6] bg-white shadow-[0_8px_24px_rgba(32,33,29,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(32,33,29,0.12)] ${
+      className={`product-card-enter group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#e9e2d6] bg-white shadow-[0_8px_24px_rgba(32,33,29,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(32,33,29,0.12)] ${
         !product.available ? 'opacity-60' : ''
       }`}
     >

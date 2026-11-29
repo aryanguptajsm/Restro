@@ -29,7 +29,7 @@ export default function MenuPage() {
   // Update category from URL params
   useEffect(() => {
     const cat = searchParams.get('category');
-    if (cat) setActiveCategory(cat);
+    setActiveCategory(cat || null);
   }, [searchParams]);
 
   useEffect(() => {
@@ -81,11 +81,22 @@ export default function MenuPage() {
 
   const handleCategoryChange = (catId) => {
     setActiveCategory(catId);
-    if (catId) {
-      setSearchParams({ category: catId });
-    } else {
-      setSearchParams({});
-    }
+    setSearchParams((currentParams) => {
+      const nextParams = new URLSearchParams(currentParams);
+      if (catId) nextParams.set('category', catId);
+      else nextParams.delete('category');
+      return nextParams;
+    });
+  };
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setSearchParams((currentParams) => {
+      const nextParams = new URLSearchParams(currentParams);
+      if (value.trim()) nextParams.set('search', value);
+      else nextParams.delete('search');
+      return nextParams;
+    }, { replace: true });
   };
 
   const activeCategoryLabel = activeCategory
@@ -93,27 +104,29 @@ export default function MenuPage() {
     : 'All';
 
   return (
-    <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
       {/* Page Header */}
-      <div className="mb-4">
-        <h1 className="text-2xl sm:text-3xl font-bold text-dark">Our Menu</h1>
-        <p className="text-sm text-muted mt-1">Browse and order your favorite bakery items</p>
+      <div className="mb-6">
+        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#927300]">Baked fresh, picked for you</p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">Something delicious awaits.</h1>
+        <p className="mt-1 text-sm text-muted">Cakes, pastries, snacks and all your bakery favourites.</p>
       </div>
 
       {/* Search */}
-      <div className="relative mb-4">
-        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+      <div className="relative mb-5">
+        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#927300]" />
         <input
           type="search"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search menu..."
-          className="w-full pl-10 pr-4 py-3 bg-white border border-peach/30 rounded-xl text-sm text-dark placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta/50 transition-all"
+          onChange={(e) => handleSearchChange(e.target.value)}
+          placeholder="Try chocolate cake, cookies or patties"
+          aria-label="Search bakery menu"
+          className="w-full rounded-2xl border border-[#e9e2d6] bg-white py-4 pl-12 pr-12 text-sm text-dark shadow-[0_8px_24px_rgba(32,33,29,0.04)] outline-none transition placeholder:text-muted/60 focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
         />
         {searchQuery && (
           <button
-            onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-dark p-1"
+            onClick={() => handleSearchChange('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-2 text-muted transition hover:bg-cream hover:text-dark"
             aria-label="Clear search"
           >
             <X size={16} />
@@ -171,7 +184,7 @@ export default function MenuPage() {
 
       {/* Product Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {filtered.map((product, index) => (
             <ProductCard key={product.id} product={product} priority={index === 0} />
           ))}

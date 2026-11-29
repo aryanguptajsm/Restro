@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Search, ShoppingCart, MapPin, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import config from '../data/config';
@@ -12,21 +12,44 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
   const [locationOpen, setLocationOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const isHome = location.pathname === '/';
   const selectedArea = deliveryLocation.area || (
     deliveryLocation.coordinates ? 'Location selected' : 'Select your village'
   );
 
+  useEffect(() => {
+    if (!isHome) setSearchQuery(searchParams.get('search') || '');
+  }, [isHome, searchParams]);
+
   const handleSearch = (event) => {
     const value = event.target.value;
     setSearchQuery(value);
     onSearch?.(value);
+    if (location.pathname === '/menu') {
+      setSearchParams((currentParams) => {
+        const nextParams = new URLSearchParams(currentParams);
+        if (value.trim()) nextParams.set('search', value);
+        else nextParams.delete('search');
+        return nextParams;
+      }, { replace: true });
+    }
   };
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
     onSearch?.(searchQuery);
-    if (searchQuery.trim()) navigate(`/menu?search=${encodeURIComponent(searchQuery.trim())}`);
+    if (searchQuery.trim()) {
+      if (location.pathname === '/menu') {
+        setSearchParams((currentParams) => {
+          const nextParams = new URLSearchParams(currentParams);
+          nextParams.set('search', searchQuery.trim());
+          return nextParams;
+        });
+      } else {
+        navigate(`/menu?search=${encodeURIComponent(searchQuery.trim())}`);
+      }
+    }
   };
 
   const areaPicker = (
@@ -105,24 +128,27 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
             <p className="mt-2 text-xs text-white/55 sm:text-sm">{config.tagline}</p>
           </div>
 
-          <form onSubmit={handleSearchSubmit} className="mt-5 flex items-center gap-2 rounded-full border border-white/10 bg-white/10 p-1.5 pl-3 sm:max-w-xl">
-            <Search size={17} className="shrink-0 text-white/70" />
+          <form onSubmit={handleSearchSubmit} className="mt-5 flex items-center gap-2 rounded-2xl border border-white/10 bg-white p-1.5 pl-4 shadow-[0_12px_35px_rgba(0,0,0,0.2)] transition focus-within:border-terracotta/70 focus-within:ring-4 focus-within:ring-terracotta/15 sm:max-w-xl">
+            <Search size={18} className="shrink-0 text-dark/50" />
             <input
               type="search"
               value={searchQuery}
               onChange={handleSearch}
-              placeholder="Search here..."
-              className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-white/55"
+              placeholder="Search cakes, pastries and more"
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-dark outline-none placeholder:text-muted/70"
               aria-label="Search menu"
             />
             <button
               type="button"
               onClick={() => navigate('/menu')}
-              className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-terracotta px-3 text-xs font-semibold text-dark transition-transform active:scale-95"
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-cream px-3 text-xs font-semibold text-dark transition-colors hover:bg-peach"
               aria-label="Browse filters and menu"
             >
-              <span>Filter</span>
               <SlidersHorizontal size={14} />
+              <span className="hidden sm:inline">Filters</span>
+            </button>
+            <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta text-dark transition hover:brightness-105" aria-label="Search">
+              <Search size={17} />
             </button>
           </form>
         </div>
@@ -144,7 +170,8 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
                 value={searchQuery}
                 onChange={handleSearch}
                 placeholder="Search the menu..."
-                className="w-full rounded-full border border-black/5 bg-white py-2.5 pl-9 pr-4 text-sm text-dark outline-none transition focus:border-terracotta/60 focus:ring-2 focus:ring-terracotta/20"
+                aria-label="Search menu"
+                className="w-full rounded-full border border-black/5 bg-white py-2.5 pl-9 pr-4 text-sm text-dark outline-none transition focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
               />
             </div>
           </form>

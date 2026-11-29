@@ -51,14 +51,37 @@ export default function HomePage({ searchQuery = '' }) {
             </Link>
           </div>
           <div className="pointer-events-none absolute -right-1 bottom-0 h-full w-[40%]" aria-hidden="true">
-            <span className="absolute right-[25%] top-[12%] flex h-14 w-14 rotate-[-10deg] items-center justify-center rounded-[18px] border-2 border-white bg-[#ffe1da] text-3xl shadow-md sm:h-[68px] sm:w-[68px] sm:text-4xl">🧁</span>
-            <span className="absolute right-[8%] top-[42%] flex h-16 w-16 rotate-[9deg] items-center justify-center rounded-full border-2 border-white bg-[#fff0b8] text-4xl shadow-md sm:h-[76px] sm:w-[76px] sm:text-5xl">🎂</span>
-            <span className="absolute bottom-[8%] right-[46%] flex h-12 w-12 rotate-[8deg] items-center justify-center rounded-[16px] border-2 border-white bg-[#e8f0d7] text-2xl shadow-md sm:h-14 sm:w-14 sm:text-3xl">🥐</span>
-            <span className="absolute right-[48%] top-[18%] text-xl sm:text-2xl">🍪</span>
+            <span className="bakery-float absolute right-[25%] top-[12%] flex h-14 w-14 rotate-[-10deg] items-center justify-center rounded-[18px] border-2 border-white bg-[#ffe1da] text-3xl shadow-md sm:h-[68px] sm:w-[68px] sm:text-4xl">🧁</span>
+            <span className="bakery-float bakery-float-delay absolute right-[8%] top-[42%] flex h-16 w-16 rotate-[9deg] items-center justify-center rounded-full border-2 border-white bg-[#fff0b8] text-4xl shadow-md sm:h-[76px] sm:w-[76px] sm:text-5xl">🎂</span>
+            <span className="bakery-float absolute bottom-[8%] right-[46%] flex h-12 w-12 rotate-[8deg] items-center justify-center rounded-[16px] border-2 border-white bg-[#e8f0d7] text-2xl shadow-md sm:h-14 sm:w-14 sm:text-3xl">🥐</span>
+            <span className="bakery-float bakery-float-delay absolute right-[48%] top-[18%] text-xl sm:text-2xl">🍪</span>
             <span className="absolute bottom-[7%] right-[2%] text-xl sm:text-2xl">✨</span>
           </div>
         </div>
       </section>
+
+      <nav className="mx-auto max-w-7xl px-4 pb-2 pt-3 sm:px-6 lg:px-8" aria-label="Browse bakery categories">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            { label: 'Celebration cakes', category: 'cakes', emoji: '🎂', detail: 'Make it memorable' },
+            { label: 'Fresh pastries', category: 'pastries', emoji: '🥐', detail: 'Flaky little joys' },
+            { label: 'Cookies & treats', category: 'cookies', emoji: '🍪', detail: 'A bite of happy' },
+            { label: 'Savoury bites', category: 'snacks', emoji: '🥨', detail: 'Snack-time favourites' },
+          ].map(({ label, category, emoji, detail }) => (
+            <Link
+              key={category}
+              to={`/menu?category=${category}`}
+              className="bakery-category-card group flex min-h-[76px] items-center gap-3 rounded-2xl border border-[#eee5d7] bg-white/80 px-3 py-3 transition duration-200 hover:-translate-y-0.5 hover:border-[#e6cc92] hover:bg-[#fffaf0] hover:shadow-md sm:px-4"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff4d8] text-2xl transition-transform duration-300 group-hover:rotate-[-7deg] group-hover:scale-110" aria-hidden="true">{emoji}</span>
+              <span className="min-w-0">
+                <span className="block truncate text-xs font-bold text-dark sm:text-sm">{label}</span>
+                <span className="mt-0.5 block truncate text-[10px] text-muted sm:text-xs">{detail}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <section className="mx-auto max-w-7xl px-4 pb-3 pt-5 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-end justify-between gap-3">

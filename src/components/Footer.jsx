@@ -7,18 +7,23 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t border-white/10 bg-[radial-gradient(ellipse_at_top,_#34352c_0%,_#20211d_48%,_#171813_100%)] text-white/75">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <div className="mb-9 flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="footer-cta mb-9 flex flex-col gap-5 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div className="max-w-xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">Fresh from your local bakery</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta">Fresh from your local bakery <span aria-hidden="true">✦</span></p>
             <h2 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">Make today a little sweeter.</h2>
             <p className="mt-1 text-sm text-white/55">Find a favourite and we’ll help get it to your door.</p>
           </div>
-          <Link
-            to="/menu"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-bold text-dark transition hover:brightness-105"
-          >
-            Explore the menu <ArrowUpRight size={16} />
-          </Link>
+          <div className="flex items-center justify-between gap-4 sm:justify-end">
+            <div className="footer-treats hidden items-center gap-2 sm:flex" aria-hidden="true">
+              <span>🍪</span><span>🎂</span><span>🧁</span>
+            </div>
+            <Link
+              to="/menu"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-terracotta px-5 text-sm font-bold text-dark transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-terracotta/10"
+            >
+              Explore the menu <ArrowUpRight size={16} />
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
