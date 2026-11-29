@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
@@ -73,7 +73,10 @@ function AppLayout() {
             }
           />
           <Route path="/orders" element={<OrdersPage />} />
-          <Route path="/admin" element={<AdminPage />} />
+          <Route
+            path="/admin"
+            element={import.meta.env.DEV ? <AdminPage /> : <Navigate to="/" replace />}
+          />
         </Routes>
       </main>
 

@@ -15,7 +15,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center justify-between gap-4 sm:justify-end">
             <div className="footer-treats hidden items-center gap-2 sm:flex" aria-hidden="true">
-              <span>🍪</span><span>🎂</span><span>🧁</span>
+              <span>🎂</span>
             </div>
             <Link
               to="/menu"
@@ -32,7 +32,7 @@ export default function Footer() {
               <BrandLogo light />
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-white/60">
-              Cakes, pastries, patties, and more from local bakery suppliers, delivered to your door.
+              Fresh celebration cakes for birthdays, anniversaries, and every little reason to celebrate.
             </p>
             <Link to="/menu" className="footer-link mt-5 inline-flex items-center gap-1 text-sm font-semibold text-terracotta">
               Explore the menu <ArrowUpRight size={15} />

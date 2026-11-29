@@ -109,7 +109,7 @@ export default function MenuPage() {
       <div className="mb-6">
         <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#927300]">Baked fresh, picked for you</p>
         <h1 className="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">Something delicious awaits.</h1>
-        <p className="mt-1 text-sm text-muted">Cakes, pastries, snacks and all your bakery favourites.</p>
+        <p className="mt-1 text-sm text-muted">Browse our celebration cakes, freshly made for every occasion.</p>
       </div>
 
       {/* Search */}
@@ -119,7 +119,7 @@ export default function MenuPage() {
           type="search"
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
-          placeholder="Try chocolate cake, cookies or patties"
+          placeholder="Try chocolate, rose or birthday cake"
           aria-label="Search bakery menu"
           className="w-full rounded-2xl border border-[#e9e2d6] bg-white py-4 pl-12 pr-12 text-sm text-dark shadow-[0_8px_24px_rgba(32,33,29,0.04)] outline-none transition placeholder:text-muted/60 focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
         />

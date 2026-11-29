@@ -13,10 +13,10 @@ const config = {
   businessName: 'Restro',
 
   /** Business tagline */
-  tagline: 'Fresh Bakery Treats, Delivered to Your Door.',
+  tagline: 'Celebration Cakes, Delivered to Your Door.',
 
   /** Sub-tagline */
-  subTagline: 'Cakes, pastries, patties and more — made easy to order locally.',
+  subTagline: 'Fresh celebration cakes, made easy to order locally.',
 
   /**
    * WhatsApp business phone number (with country code, no + prefix).

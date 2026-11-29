@@ -123,7 +123,7 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
           <div className="mt-5 sm:mt-8">
             <p className="mb-1 text-xs font-medium uppercase tracking-wide text-white/55">Local bakery, at your door</p>
             <h1 className="max-w-xl text-[25px] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl lg:text-4xl">
-              What are you going to eat today?
+              What cake are you craving today?
             </h1>
             <p className="mt-2 text-xs text-white/55 sm:text-sm">{config.tagline}</p>
           </div>
@@ -134,7 +134,7 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
               type="search"
               value={searchQuery}
               onChange={handleSearch}
-              placeholder="Search cakes, pastries and more"
+              placeholder="Search birthday, chocolate, rose cakes..."
               className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-dark outline-none placeholder:text-muted/70"
               aria-label="Search menu"
             />
@@ -169,7 +169,7 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
                 type="search"
                 value={searchQuery}
                 onChange={handleSearch}
-                placeholder="Search the menu..."
+                placeholder="Search cakes..."
                 aria-label="Search menu"
                 className="w-full rounded-full border border-black/5 bg-white py-2.5 pl-9 pr-4 text-sm text-dark outline-none transition focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
               />

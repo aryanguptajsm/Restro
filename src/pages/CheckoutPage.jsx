@@ -10,6 +10,7 @@ import DeliveryLocationPicker from '../components/DeliveryLocationPicker';
 import config from '../data/config';
 
 function InputField({
+  id,
   icon: Icon,
   label,
   type = 'text',
@@ -23,7 +24,7 @@ function InputField({
 }) {
   return (
     <div data-error={!!error}>
-      <label className="block text-sm font-medium text-dark mb-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-dark mb-1.5">
         {label} {required && <span className="text-terracotta">*</span>}
       </label>
       <div className="relative">
@@ -35,10 +36,14 @@ function InputField({
         )}
         {rows ? (
           <textarea
+            id={id}
             value={value}
             onChange={onChange}
             placeholder={placeholder}
             rows={rows}
+            required={required}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${id}-error` : undefined}
             className={`w-full ${Icon ? 'pl-10' : 'pl-3'} pr-3 py-2.5 border rounded-xl text-sm text-dark bg-white resize-none focus:outline-none focus:ring-2 transition-all ${
               error
                 ? 'border-red-300 focus:ring-red-200'
@@ -48,6 +53,7 @@ function InputField({
         ) : (
           <>
             <input
+              id={id}
               type={type}
               value={value}
               onChange={onChange}
@@ -56,6 +62,9 @@ function InputField({
               inputMode={type === 'tel' ? 'numeric' : undefined}
               maxLength={type === 'tel' ? 10 : undefined}
               autoComplete={type === 'tel' ? 'tel' : undefined}
+              required={required}
+              aria-invalid={!!error}
+              aria-describedby={error ? `${id}-error` : undefined}
               className={`w-full ${Icon ? 'pl-10' : 'pl-3'} pr-3 py-2.5 border rounded-xl text-sm text-dark bg-white focus:outline-none focus:ring-2 transition-all ${
                 error
                   ? 'border-red-300 focus:ring-red-200'
@@ -73,7 +82,7 @@ function InputField({
         )}
       </div>
       {error && (
-        <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
+        <p id={`${id}-error`} className="text-xs text-red-500 mt-1 flex items-center gap-1">
           <AlertCircle size={12} />
           {error}
         </p>
@@ -104,6 +113,10 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
   const [submitting, setSubmitting] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderId, setOrderId] = useState(null);
+  const [whatsappOpened, setWhatsappOpened] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [whatsappError, setWhatsappError] = useState('');
+  const hasPreOrderItems = items.some((item) => item.isPreOrder);
 
   // Redirect if cart is empty
   if (itemCount === 0 && !orderPlaced) {
@@ -126,10 +139,14 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
         <div className="bg-green-50 p-5 rounded-full mb-5">
           <CheckCircle2 size={48} className="text-green-500" />
         </div>
-        <h2 className="text-2xl font-bold text-dark mb-2">Order Sent! 🎉</h2>
+        <h2 className="text-2xl font-bold text-dark mb-2">
+          {whatsappOpened ? 'Order Sent! 🎉' : 'Order Saved'}
+        </h2>
         <p className="text-sm text-muted mb-3 leading-relaxed">
-          Your order <strong className="text-chocolate">{orderId}</strong> has been sent via WhatsApp.
+          Your order <strong className="text-chocolate">{orderId}</strong>{' '}
+          {whatsappOpened ? 'was sent via WhatsApp.' : 'is saved. Continue to WhatsApp to send it to the bakery.'}
         </p>
+        {whatsappError && <p role="status" className="mb-4 text-sm text-amber-700">{whatsappError}</p>}
         <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 mb-6 text-left">
           <div className="flex items-start gap-2">
             <Info size={16} className="text-amber-500 shrink-0 mt-0.5" />
@@ -139,12 +156,16 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
           </div>
         </div>
         <div className="flex flex-col gap-3 w-full">
-          <Link
-            to="/orders"
+          <a
+            href={whatsappUrl || `tel:${config.contactPhone}`}
+            target="_blank"
+            rel="noreferrer"
             className="w-full bg-terracotta text-white font-semibold py-3 rounded-xl hover:bg-terracotta/90 transition-all text-center"
           >
-            Continue in WhatsApp
-          </Link>
+            {whatsappUrl
+              ? whatsappOpened ? 'Open WhatsApp again' : 'Continue to WhatsApp'
+              : `Call the bakery: ${config.contactPhone}`}
+          </a>
           <Link
             to="/"
             className="w-full text-terracotta font-medium py-2 text-center hover:underline"
@@ -166,6 +187,7 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
     }
     if (!deliveryLocation.area.trim()) errs.village = 'Village/locality is required';
     if (!form.address.trim()) errs.address = 'Delivery address is required';
+    if (hasPreOrderItems && !form.deliveryDate) errs.deliveryDate = 'Select a preferred delivery date';
     return errs;
   };
 
@@ -207,7 +229,7 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
       });
 
       // Save order locally
-      const order = await orderService.create({
+      const orderPromise = orderService.create({
         items: items.map((item) => ({
           id: item.id,
           name: item.name,
@@ -231,15 +253,13 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
         },
       });
 
-      // Try to open WhatsApp
       const result = whatsappService.openWhatsApp(message);
-
-      if (!result.success) {
-        // WhatsApp not configured — still save order, show the error
-        alert(result.error);
-      }
+      const order = await orderPromise;
 
       setOrderId(order.id);
+      setWhatsappOpened(result.success);
+      setWhatsappUrl(result.url || '');
+      setWhatsappError(result.success ? '' : result.error);
       clearCart();
       setOrderPlaced(true);
     } catch (err) {
@@ -250,7 +270,13 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
     }
   };
 
-  const hasPreOrderItems = items.some((item) => item.isPreOrder);
+  const minDeliveryDate = new Date();
+  minDeliveryDate.setDate(minDeliveryDate.getDate() + 1);
+  const minDeliveryDateValue = [
+    minDeliveryDate.getFullYear(),
+    String(minDeliveryDate.getMonth() + 1).padStart(2, '0'),
+    String(minDeliveryDate.getDate()).padStart(2, '0'),
+  ].join('-');
 
   return (
     <div className="min-h-screen max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 pb-24 md:pb-8">
@@ -289,6 +315,7 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
                 Your Details
               </h2>
               <InputField
+                id="customer-name"
                 icon={User}
                 label="Full Name"
                 value={form.name}
@@ -298,6 +325,7 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
                 required
               />
               <InputField
+                id="customer-phone"
                 icon={Phone}
                 label="Mobile Number"
                 type="tel"
@@ -330,6 +358,7 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
                 onCoordinatesChange={(coordinates) => onDeliveryLocationChange({ coordinates })}
               />
               <InputField
+                id="delivery-address"
                 icon={Home}
                 label="Full Address"
                 value={form.address}
@@ -383,18 +412,23 @@ export default function CheckoutPage({ deliveryLocation, onDeliveryLocationChang
                 <input
                   type="date"
                   value={form.deliveryDate}
-                  min={
-                    new Date(Date.now() + 86400000).toISOString().split('T')[0]
-                  }
+                  min={minDeliveryDateValue}
+                  required={hasPreOrderItems}
+                  aria-invalid={!!errors.deliveryDate}
+                  aria-describedby={errors.deliveryDate ? 'delivery-date-error' : undefined}
                   onChange={handleChange('deliveryDate')}
                   className="w-full px-3 py-2.5 border border-peach/30 rounded-xl text-sm text-dark bg-white focus:outline-none focus:ring-2 focus:ring-terracotta/20"
                 />
+                {errors.deliveryDate && (
+                  <p id="delivery-date-error" className="mt-1 text-xs text-red-500">{errors.deliveryDate}</p>
+                )}
               </div>
             )}
 
             {/* Order notes */}
             <div className="bg-white rounded-2xl border border-peach/20 p-4 sm:p-5 shadow-sm">
               <InputField
+                id="order-notes"
                 icon={MessageSquare}
                 label="Order Notes"
                 value={form.orderNotes}

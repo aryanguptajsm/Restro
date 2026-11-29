@@ -51,8 +51,11 @@ const ORDER_STORAGE_KEY = 'gaonbites_orders';
 
 const getStoredOrders = () => {
   try {
-    return JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]');
-  } catch {
+    const stored = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]');
+    if (!Array.isArray(stored)) throw new TypeError('Saved orders must be an array.');
+    return stored;
+  } catch (error) {
+    console.error('Could not read saved orders.', error);
     return [];
   }
 };
@@ -60,6 +63,9 @@ const getStoredOrders = () => {
 const saveOrders = (orders) => {
   localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
 };
+
+const getWhatsAppNumber = () =>
+  typeof config.whatsappNumber === 'string' ? config.whatsappNumber.replace(/\D/g, '') : '';
 
 export const orderService = {
   /** Create a new order (local demo — stores in localStorage) */
@@ -102,7 +108,7 @@ export const orderService = {
 
 export const whatsappService = {
   /** Check if WhatsApp number is configured */
-  isConfigured: () => Boolean(config.whatsappNumber && config.whatsappNumber.trim()),
+  isConfigured: () => /^\d{8,15}$/.test(getWhatsAppNumber()),
 
   /**
    * Generate a concise WhatsApp order messag
@@ -144,12 +150,21 @@ export const whatsappService = {
     if (!whatsappService.isConfigured()) {
       return {
         success: false,
-        error: `WhatsApp business number is not configured. Please update the whatsappNumber in the configuration file (src/data/config.js) with your business WhatsApp number including country code (e.g., "919876543210").`,
+        error: 'The WhatsApp business number is not configured correctly. Please contact the bakery directly.',
       };
     }
     const encoded = encodeURIComponent(message);
-    const url = `https://wa.me/${config.whatsappNumber}?text=${encoded}`;
-    window.open(url, '_blank');
+    const number = getWhatsAppNumber();
+    const url = `https://wa.me/${number}?text=${encoded}`;
+    const popup = window.open(url, '_blank');
+    if (!popup) {
+      return {
+        success: false,
+        error: 'Your order is saved, but WhatsApp did not open. Use the button below to continue.',
+        url,
+      };
+    }
+    popup.opener = null;
     return { success: true, url };
   },
 };

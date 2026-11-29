@@ -4,20 +4,47 @@ const CartContext = createContext(null);
 
 const CART_STORAGE_KEY = 'gaonbites_cart';
 
-const keepPricedProducts = (items) =>
-  Array.isArray(items) ? items.filter((item) => item && item.price >= 250) : [];
+const keepValidCartItems = (items) =>
+  Array.isArray(items)
+    ? items.filter((item) =>
+      item &&
+      typeof item.id === 'string' &&
+      typeof item.name === 'string' &&
+      item.category === 'cakes' &&
+      Number.isFinite(item.price) &&
+      item.price >= 250 &&
+      Number.isSafeInteger(item.quantity) &&
+      item.quantity > 0
+    )
+    : [];
+
+const parseCart = (serialized) => {
+  if (!serialized) return [];
+  try {
+    const items = JSON.parse(serialized);
+    if (!Array.isArray(items)) throw new TypeError('Saved cart must be an array.');
+    return keepValidCartItems(items);
+  } catch (error) {
+    console.error('Could not read the saved cart.', error);
+    return [];
+  }
+};
 
 const loadCart = () => {
   try {
-    const stored = localStorage.getItem(CART_STORAGE_KEY);
-    return stored ? keepPricedProducts(JSON.parse(stored)) : [];
-  } catch {
+    return parseCart(localStorage.getItem(CART_STORAGE_KEY));
+  } catch (error) {
+    console.error('Could not access the saved cart.', error);
     return [];
   }
 };
 
 const saveCart = (items) => {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+  } catch (error) {
+    console.error('Could not save the cart. It will only be available in this tab.', error);
+  }
 };
 
 const cartReducer = (state, action) => {
@@ -86,7 +113,7 @@ export function CartProvider({ children }) {
   useEffect(() => {
     const handler = (e) => {
       if (e.key === CART_STORAGE_KEY) {
-        const newItems = e.newValue ? keepPricedProducts(JSON.parse(e.newValue)) : [];
+        const newItems = parseCart(e.newValue);
         // Force re-render by dispatching a clear and re-add
         dispatch({ type: 'CLEAR_CART' });
         newItems.forEach((item) => dispatch({ type: 'ADD_ITEM', payload: item }));
