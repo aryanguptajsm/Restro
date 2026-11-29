@@ -104,29 +104,29 @@ export default function MenuPage() {
     : 'All';
 
   return (
-    <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+    <div className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
       {/* Page Header */}
-      <div className="mb-6">
-        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#927300]">Baked fresh, picked for you</p>
-        <h1 className="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">Something delicious awaits.</h1>
-        <p className="mt-1 text-sm text-muted">Browse our celebration cakes, freshly made for every occasion.</p>
+      <div className="mb-5">
+        <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-[#927300]">Baked fresh, picked for you</p>
+        <h1 className="text-2xl font-extrabold tracking-tight text-dark sm:text-3xl">Find your celebration cake.</h1>
+        <p className="mt-1 text-xs text-muted sm:text-sm">Fresh cakes for birthdays, anniversaries, and every occasion.</p>
       </div>
 
       {/* Search */}
-      <div className="relative mb-5">
-        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#927300]" />
+      <div className="relative mb-4 max-w-2xl">
+        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#927300]" />
         <input
           type="search"
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder="Try chocolate, rose or birthday cake"
           aria-label="Search bakery menu"
-          className="w-full rounded-2xl border border-[#e9e2d6] bg-white py-4 pl-12 pr-12 text-sm text-dark shadow-[0_8px_24px_rgba(32,33,29,0.04)] outline-none transition placeholder:text-muted/60 focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
+          className="w-full rounded-xl border border-[#e9e2d6] bg-white py-3 pl-10 pr-10 text-sm text-dark shadow-[0_6px_18px_rgba(32,33,29,0.04)] outline-none transition placeholder:text-muted/60 focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
         />
         {searchQuery && (
           <button
             onClick={() => handleSearchChange('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-2 text-muted transition hover:bg-cream hover:text-dark"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-muted transition hover:bg-cream hover:text-dark"
             aria-label="Clear search"
           >
             <X size={16} />

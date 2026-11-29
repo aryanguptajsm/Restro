@@ -23,30 +23,30 @@ export default function HomePage({ searchQuery = '' }) {
 
   return (
     <div className="min-h-screen">
-      <section className="mx-auto max-w-7xl px-4 pb-2 pt-5 sm:px-6 lg:px-8">
-        <div className="mb-3 flex items-center justify-between">
+      <section className="mx-auto max-w-7xl px-4 pb-1 pt-4 sm:px-6 lg:px-8">
+        <div className="mb-2 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9b6b16]">Fresh from the bakery</p>
-            <h2 className="text-lg font-bold tracking-tight text-dark sm:text-xl">Today’s Offers</h2>
+            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#9b6b16]">Made for your moments</p>
+            <h2 className="text-base font-bold tracking-tight text-dark sm:text-lg">Cake day, any day</h2>
           </div>
-          <Link to="/menu" className="text-xs font-medium text-muted transition hover:text-dark">See all</Link>
+          <Link to="/menu" className="text-[11px] font-medium text-muted transition hover:text-dark">See all cakes</Link>
         </div>
-        <div className="relative flex min-h-[164px] items-center justify-between overflow-hidden rounded-[28px] border border-[#f1dfc4] bg-gradient-to-br from-[#fff8e9] via-white to-[#fff0ee] p-4 shadow-sm sm:min-h-[190px] sm:px-7">
+        <div className="relative flex min-h-[142px] items-center justify-between overflow-hidden rounded-[24px] border border-[#f1dfc4] bg-gradient-to-br from-[#fff8e9] via-white to-[#fff0ee] p-4 shadow-sm sm:min-h-[164px] sm:px-6">
           <div className="relative z-10 max-w-[66%]">
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#9b6b16] shadow-sm">
               <Truck size={13} />
               Today’s special
             </div>
-            <h3 className="text-xl font-extrabold tracking-tight text-dark sm:text-2xl">A little celebration, on us!</h3>
-            <p className="mt-1 max-w-sm text-[11px] leading-relaxed text-muted sm:text-sm">
+            <h3 className="text-lg font-extrabold tracking-tight text-dark sm:text-xl">A little celebration, on us!</h3>
+            <p className="mt-1 max-w-sm text-[10px] leading-relaxed text-muted sm:text-xs">
               {config.delivery.fee === 0
                 ? 'Enjoy free delivery on every cake order. Happy celebrations!'
                 : config.delivery.freeAbove
                 ? `Get free delivery on orders of ₹${config.delivery.freeAbove} or more. Happy celebrations!`
                 : 'Fresh celebration cakes, delivered to your door'}
             </p>
-            <Link to="/menu" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#24211e] px-4 py-2 text-[11px] font-semibold text-white transition hover:bg-[#40352e]">
-              Explore cakes <ArrowRight size={13} />
+            <Link to="/menu" className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#24211e] px-3.5 py-1.5 text-[10px] font-semibold text-white transition hover:bg-[#40352e]">
+              Explore cakes <ArrowRight size={12} />
             </Link>
           </div>
           <div className="pointer-events-none absolute -right-1 bottom-0 h-full w-[40%]" aria-hidden="true">
@@ -57,12 +57,12 @@ export default function HomePage({ searchQuery = '' }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-3 pt-5 sm:px-6 lg:px-8">
-        <div className="mb-4 flex items-end justify-between gap-3">
+      <section className="mx-auto max-w-7xl px-4 pb-3 pt-4 sm:px-6 lg:px-8">
+        <div className="mb-3 flex items-end justify-between gap-3">
           <div>
             <div className="mb-1 flex items-center gap-2">
               <span className="text-xl" aria-hidden="true">🎂</span>
-              <h2 className="text-lg font-bold tracking-tight text-dark sm:text-xl">All Cakes</h2>
+              <h2 className="text-base font-bold tracking-tight text-dark sm:text-lg">All Cakes</h2>
             </div>
             <p className="text-xs text-muted sm:text-sm">
               {visibleCakes.length} celebration-ready cakes{fourHundredRupeeCakeCount > 0 ? ` · ${fourHundredRupeeCakeCount} at ₹400` : ''}

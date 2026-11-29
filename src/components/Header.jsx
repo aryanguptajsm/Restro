@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, ShoppingCart, MapPin, ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { Search, ShoppingCart, MapPin, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import config from '../data/config';
 import DeliveryLocationPicker from './DeliveryLocationPicker';
@@ -111,7 +111,7 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
   if (isHome) {
     return (
       <header className="relative z-40 overflow-visible rounded-b-[28px] bg-[#11120f] text-white shadow-sm sm:rounded-b-[32px]">
-        <div className="mx-auto max-w-7xl px-5 pb-6 pt-3 sm:px-8 sm:pb-8 sm:pt-5 lg:px-10">
+        <div className="mx-auto max-w-7xl px-5 pb-5 pt-3 sm:px-8 sm:pb-6 sm:pt-4 lg:px-10">
           <div className="flex items-center justify-between gap-4">
             <BrandLogo light compact />
             <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -120,35 +120,26 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
             </div>
           </div>
 
-          <div className="mt-5 sm:mt-8">
-            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-white/55">Local bakery, at your door</p>
-            <h1 className="max-w-xl text-[25px] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl lg:text-4xl">
+          <div className="mt-4 sm:mt-6">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55 sm:text-[11px]">Local cakes, at your door</p>
+            <h1 className="max-w-xl text-[23px] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-3xl lg:text-4xl">
               What cake are you craving today?
             </h1>
-            <p className="mt-2 text-xs text-white/55 sm:text-sm">{config.tagline}</p>
+            <p className="mt-1.5 text-[11px] text-white/55 sm:text-xs">{config.tagline}</p>
           </div>
 
-          <form onSubmit={handleSearchSubmit} className="mt-5 flex items-center gap-2 rounded-2xl border border-white/10 bg-white p-1.5 pl-4 shadow-[0_12px_35px_rgba(0,0,0,0.2)] transition focus-within:border-terracotta/70 focus-within:ring-4 focus-within:ring-terracotta/15 sm:max-w-xl">
-            <Search size={18} className="shrink-0 text-dark/50" />
+          <form onSubmit={handleSearchSubmit} className="mt-4 flex w-full max-w-[360px] items-center gap-1.5 rounded-xl border border-white/10 bg-white p-1 pl-3 shadow-[0_10px_28px_rgba(0,0,0,0.18)] transition focus-within:border-terracotta/70 focus-within:ring-4 focus-within:ring-terracotta/15">
+            <Search size={16} className="shrink-0 text-dark/50" />
             <input
               type="search"
               value={searchQuery}
               onChange={handleSearch}
-              placeholder="Search birthday, chocolate, rose cakes..."
-              className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-dark outline-none placeholder:text-muted/70"
+              placeholder="Search cakes..."
+              className="min-w-0 flex-1 bg-transparent py-2 text-sm text-dark outline-none placeholder:text-muted/70"
               aria-label="Search menu"
             />
-            <button
-              type="button"
-              onClick={() => navigate('/menu')}
-              className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-cream px-3 text-xs font-semibold text-dark transition-colors hover:bg-peach"
-              aria-label="Browse filters and menu"
-            >
-              <SlidersHorizontal size={14} />
-              <span className="hidden sm:inline">Filters</span>
-            </button>
-            <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta text-dark transition hover:brightness-105" aria-label="Search">
-              <Search size={17} />
+            <button type="submit" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-terracotta text-dark transition hover:brightness-105" aria-label="Search">
+              <Search size={16} />
             </button>
           </form>
         </div>
@@ -171,7 +162,7 @@ export default function Header({ onSearch, deliveryLocation, onDeliveryLocationC
                 onChange={handleSearch}
                 placeholder="Search cakes..."
                 aria-label="Search menu"
-                className="w-full rounded-full border border-black/5 bg-white py-2.5 pl-9 pr-4 text-sm text-dark outline-none transition focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
+                className="w-full rounded-full border border-black/5 bg-white py-2 pl-9 pr-4 text-sm text-dark outline-none transition focus:border-terracotta/60 focus:ring-4 focus:ring-terracotta/15"
               />
             </div>
           </form>
